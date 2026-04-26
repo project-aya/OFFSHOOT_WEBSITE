@@ -1,0 +1,1632 @@
+/*global reset*/
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Next & previous buttons for slides */
+.prev,
+.next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  margin-top: -22px;
+  padding: 16px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+}
+
+/* Position the "next button" to the right */
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* On hover, add a black background color with a little bit see-through */
+.prev:hover,
+.next:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/*Caption text*/
+.text {
+  color: #f2f2f2;
+  font-size: 15px;
+  padding: 8px 12px;
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+/*Number text (e.g 1/3) */
+.numbertext {
+  color: #f2f2f2;
+  font-size: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 0;
+}
+
+/* The dots indicators per slide */
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  pointer-events: auto;
+}
+
+.dot.active,
+.dot:hover {
+  background-color: #444;
+  transform: translateY(-5px);
+  /*lift if active sldie*/
+}
+
+.dot.active::after {
+  display: none;
+}
+
+/*holds dots*/
+.dots-container {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+/* Fading animation */
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {
+    opacity: .4
+  }
+
+  to {
+    opacity: 1
+  }
+}
+
+/*links are pink*/
+a {
+  color: #ff0582;
+}
+
+/*light pink link on hover*/
+a:hover {
+  color: #cd95b5;
+}
+
+/*special link is light pink*/
+.special {
+  color: #ff0582;
+}
+
+/*grid layout for cards */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.cards {
+  width: 100%;
+  max-width: 900px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Add some padding inside the card container */
+.container {
+  padding: 60px;
+}
+
+img {
+  vertical-align: middle;
+}
+
+.slideshow-container {
+  max-width: 900px;
+  height: 500px;
+  margin: 40px auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/*side navigation main details and formatting - take up whole page*/
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #004d42;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+  text-align: center;
+  z-index: 100;
+  /* so calendar doesnt overlap */
+}
+
+/*links on the side nav*/
+.sidenav a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 60px;
+  color: #f8f8f6;
+  display: block;
+  transition: 0.3s;
+}
+
+/*links chnage colour on side nav*/
+.sidenav a:hover {
+  color: #163b4b;
+}
+
+/*close navigation button on the top right when open*/
+.sidenav .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+
+/*side nav button container is on top left and remains there even when the page scrolls down*/
+.hamburger {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 9999;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+/*3 smaller div buttons to make hamburger icon*/
+.men {
+  width: 35px;
+  height: 4px;
+  background-color: #163b4b;
+  margin: 4px 0;
+  border-radius: 2px;
+}
+
+/*main font and colour with contingency fonts in case 1st choise isn't supported*/
+body {
+  font-size: 26px;
+  background-color: #f8f8f6;
+  font-family: "Inter", Arial, sans-serif;
+  color: #3b3630;
+  margin: 0;
+  padding: 0 20px;
+  line-height: 1.6;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/*style offshopot logo to be smaller */
+.logo {
+  width: 50%;
+  height: 50%;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h1 {
+  text-decoration: underline;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #163b4b;
+  font-size: 60px;
+  /*main title with contingency font if not supported*/
+}
+
+h2 {
+  text-decoration: underline;
+  text-align: center;
+  margin: 1em;
+  font-size: 40px;
+  color: #163b4b;
+  /*subtitle*/
+}
+
+h3 {
+  text-decoration: underline;
+  text-align: center;
+  margin: 0em;
+  margin-bottom: 2em;
+  font-size: 30px;
+  /*sub-subtitle*/
+  color: #ff0582;
+
+}
+
+h4 {
+  text-align: left;
+  font-size: 25px;
+  text-align: center;
+  font-weight: bold;
+  margin: 2em;
+  color: #ff0582;
+}
+
+h5 {
+  font-size: 25px;
+  color: #ff0582;
+}
+
+h6 {
+  width: 95%;
+  margin: 20px auto;
+  display: block;
+  text-align: center;
+  background-color: #004d42;
+  padding: 10px;
+  color: #fff;
+  padding: 10px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+/*font for headers, override anything */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: "Poppins", Arial, sans-serif;
+  margin-top: 1.2em;
+  margin-bottom: 0.6em;
+  line-height: 1.2;
+}
+
+/*create a grid so text is on the left, image on the right on homepage*/
+.homepage {
+  display: grid;
+  grid-template-areas: "home_txt home_img";
+  grid-template-columns: 2.5fr 1.5fr;
+  gap: 3px;
+  padding: 5px;
+}
+
+/* about section*/
+.homepage-reverse {
+  display: grid;
+  grid-template-areas: "home_img home_txt";
+  grid-template-columns: 2.5fr 1.5fr;
+  gap: 3px;
+  padding: 5px;
+}
+
+.home_img {
+  text-align: center;
+  position: relative;
+}
+
+.image-wrap {
+  display: inline-block;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.image-wrap img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.image-wrap caption {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.home_txt {
+  padding: 20px;
+}
+
+.home_txt p {
+  line-height: 1.5;
+  font-size: 1.2em;
+}
+
+/* yt video*/
+.about_video {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.about_video iframe {
+  width: 80%;
+  height: 600px;
+  border-radius: 8px;
+}
+
+.container div {
+  padding: 10px;
+}
+
+.container div.home_txt {
+  grid-area: home_txt;
+}
+
+.container div.home_img {
+  grid-area: home_img;
+}
+
+/* new events for homepage*/
+.upcoming-banner {
+  margin: 40px auto;
+  padding: 20px;
+  max-width: 1100px;
+}
+
+/*multiple events make a grid */
+#upcoming-events {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* the card layout for new event*/
+.upcoming-card {
+  display: block;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+/* card slightly goes up on hover */
+.upcoming-card:hover {
+  transform: translateY(-5px);
+}
+
+.upcoming-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.upcoming-info {
+  padding: 12px;
+}
+
+/* 3 artists button container*/
+.artist-button-group {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px 0;
+}
+
+button {
+  align-items: center;
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  background-color: #163b4b;
+  border: none;
+  color: #fff;
+  /*button to link to artists pages*/
+}
+
+.button:hover {
+  background-color: #004d42;
+}
+
+/*all buttons */
+.button-class {
+  background-color: #163b4b;
+  border: none;
+  color: #fff;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.artist-button {
+  background-color: #163b4b;
+  /* Green */
+  border: none;
+  color: #fff;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  font-size: 16px;
+  margin: 20px auto;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 4px;
+  width: auto;
+}
+
+.button-class:hover {
+  background-color: #004d42;
+}
+
+.artist-button:hover {
+  background-color: #004d42;
+}
+
+
+p,
+label {
+  padding-left: 1.5em;
+  margin-bottom: 5px;
+  margin-top: 20px;
+  /*main text*/
+}
+
+.socials {
+  float: none;
+  width: 100%;
+  color: #163b4b;
+  /*social media icons*/
+}
+
+.header {
+  float: left;
+  width: 25%;
+}
+
+/* Clearfix (clear floats) */
+.socials::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+
+.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+  padding: 20px;
+}
+
+footer {
+  background-color: #004d42;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  font-size: 14px;
+  padding: 10px;
+  padding-bottom: 20px;
+  text-align: center;
+  z-index: 90;
+  left: 0;
+  /* footer settings*/
+}
+
+.content {
+  color: #fff;
+  /*text in footer*/
+  text-align: left;
+  font-size: 20px;
+}
+
+/*img captions */
+.caption {
+  font-size: 15px;
+  text-align: center;
+  bottom: 8px;
+  padding: 8px 12px;
+  margin: 0;
+  width: 85%;
+}
+
+/*move content to middle of page*/
+.middle_page {
+  margin: auto;
+  width: 50%;
+  text-align: center;
+}
+
+/*responsive design to fit content to smaller screen*/
+@media screen and (max-width: 600px) {
+  h1 {
+    font-size: 40px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  body {
+    font-size: 18px;
+  }
+
+  .sidenav a {
+    font-size: 40px;
+  }
+
+  .socials {
+    float: none;
+    width: 100%;
+  }
+
+  .header {
+    float: left;
+    width: 25%;
+  }
+
+  .card {
+    margin: 5px auto;
+  }
+
+  .center {
+    width: 95%;
+  }
+
+  .slideshow-container {
+    max-width: 95%;
+  }
+
+  .middle_page {
+    width: fit-content;
+  }
+
+}
+
+/*responsive design to fit content to medium screen*/
+@media screen and (max-width: 768px) {
+  h1 {
+    font-size: 50px;
+  }
+
+  h2 {
+    font-size: 35px;
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+
+  body {
+    font-size: 20px;
+  }
+
+  .sidenav a {
+    font-size: 50px;
+  }
+
+  .socials {
+    float: none;
+    width: 100%;
+  }
+
+  .header {
+    float: left;
+    width: 25%;
+  }
+
+  .card {
+    width: 100%;
+    margin: 10px auto 20px auto;
+  }
+
+  .center {
+    width: 90%;
+  }
+
+  p,
+  label {
+    padding-left: 1em;
+  }
+
+  footer {
+    padding-bottom: 30px;
+  }
+
+  .slideshow-container {
+    max-width: 90%;
+  }
+
+  table {
+    display: block;
+  }
+
+  td {
+    display: block;
+    width: 100%;
+    margin: 10px auto;
+  }
+
+  .card {
+    text-align: center;
+  }
+
+  .middle_page {
+    width: fit-content;
+  }
+
+  .sidenav {
+    padding-top: 15px;
+  }
+
+  .sidenav a {
+    font-size: 18px;
+  }
+
+  .homepage {
+    grid-template-areas: "home_txt"
+      "home_img";
+    grid-template-columns: 1fr;
+  }
+
+  .home.img img {
+    width: 100%;
+    height: auto;
+  }
+
+  .home_txt {
+    padding: 15px;
+    text-align: center;
+  }
+
+  .home_txt p {
+    font-size: 1em;
+  }
+}
+
+/*2 boxes for contact */
+.contact-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5em;
+  padding: 2rem 1rem;
+  margin-top: 2rem;
+}
+
+/*card layout */
+.contact1,
+.contact2 {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 2rem;
+  flex: 1;
+  min-width: 300px;
+  max-width: 90%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.contact-container h2 {
+  overflow: visible;
+}
+
+/*3 feedback on home container */
+.home-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/*style the 3 boxes containing feedback*/
+.home-box {
+  background-color: #fff;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  width: 300px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* name*/
+.home-box h4 {
+  margin-bottom: 10px;
+  color: #004d42;
+}
+
+/* comment*/
+.home-box p {
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+/* carousel container*/
+.feedback-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/*carousel */
+.carousel {
+  width: 100%;
+  overflow: hidden;
+  padding: 20px 40px;
+}
+
+/*each feedback in carousel spacing and style*/
+.carousel-feedback {
+  display: flex;
+  width: max-content;
+  animation: scrollLoop 60s linear infinite;
+  gap: 20px;
+}
+
+/*styles the actual box containing feedback */
+.feedback-box {
+  min-width: 300px;
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  min-width: 300px;
+  flex-shrink: 0;
+  padding: 24px;
+}
+
+/* name*/
+.feedback-box h4 {
+  margin: 0 0 12px 0;
+  color: #004d42;
+  font-size: 18px;
+}
+
+/* review*/
+.feedback-box p {
+  margin: 0;
+  font-style: italic;
+  line-height: 1.5;
+  color: #444;
+}
+
+/* infinite auto scroll effect*/
+@keyframes scrollLoop {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/*parent container for feedback form */
+.feedback-form {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/*contains the feedback input and button */
+.form-card {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 1000px;
+  width: 90%;
+}
+
+/* forms header*/
+.form-card h3 {
+  margin-bottom: 5px;
+  font-size: 1.5rem;
+  color: #163b4b;
+  overflow: hidden;
+}
+
+/*the subtext */
+.form-subtext {
+  margin-bottom: 20px;
+  font-size: 1rem;
+  color: #444;
+}
+
+/*forms container */
+#userFeedback {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/*style the inputs in feedback form*/
+#userFeedback input,
+#userFeedback textarea {
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+/*feedback submit button*/
+#userFeedback button {
+  background: #163b4b;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#userFeedback button:hover {
+  background-color: #004d42;
+}
+
+/*when typing in the box, add a border effect*/
+#userFeedback input:focus,
+#userFeedback textarea:focus {
+  outline: none;
+  border-color: #004d42;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width:480px) {
+  .form-card {
+    padding: 15px;
+    border-radius: 12px;
+  }
+}
+
+/*container for the events key*/
+.calendar-legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background: #fff;
+  padding: 10px 20px;
+  border-radius: 10px;
+  width: fit-content;
+  margin: 15px auto 25px auto;
+}
+
+/*icon and label for the legend*/
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+
+/*colour squares */
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* match calendar colours */
+.event-color {
+  background-color: #ff0582;
+  /*pink*/
+}
+
+.exhibition-color {
+  background-color: #004d42;
+  /*green*/
+}
+
+/*calendar's wrapper element*/
+.calendar-wrapper {
+  flex: 1;
+  min-height: 400px;
+  width: 100%;
+  max-width: 1200px;
+  height: 70vh;
+  max-height: 900px;
+  margin: 0 auto;
+  overflow-x: hidden;
+  padding: 0 8px;
+}
+
+/*main calendar*/
+#calendar {
+  height: 100% !important;
+  min-height: 500px;
+  width: 100% !important;
+  outline: none;
+}
+
+/*golabl styling override to make it match the website, not the fullcalendar version of styling*/
+.fc {
+  width: 100% !important;
+  max-width: 100% !important;
+  font-size: 14px;
+}
+
+/*event styling in calendar*/
+.fc .fc-event,
+.fc .fc-event * {
+  color: #fff !important;
+  font-size: 0.85rem !important;
+  cursor: pointer !important;
+}
+
+/*List view specific fixes */
+.fc-list-table {
+  width: 100% !important;
+  table-layout: fixed !important;
+}
+
+.fc-list-event-title {
+  width: 100% !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+
+.fc-list-event td {
+  display: table-cell !important;
+  /*override any block forcing */
+}
+
+/*change opacity slightly when hovering so you know what you're clicking on*/
+.fc .fc-event:hover {
+  opacity: 0.85;
+  transition: 0.2s ease;
+}
+
+.fc-list-event-graphic {
+  display: none !important;
+}
+
+/*create a green effect when an event is free - no tickets required*/
+.event-free {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0 auto;
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #e6f7ef, #d9f3ea);
+  color: #0a6b4f;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #bfe8d7;
+  box-shadow: 0 2px 6px rgba(10, 107, 79, 0.08);
+}
+
+/*stack cards*/
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+}
+
+/*small cards when collapsed*/
+.card-content {
+  max-height: 120px;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.card-content p {
+  margin-bottom: 1rem;
+  /* adds space between paragraphs */
+  line-height: 1.6;
+}
+
+/*button to expand memory*/
+.read-more {
+  width: 95%;
+  display: block;
+  margin: 16px auto 0 auto;
+  text-align: center;
+  padding: 12px;
+  border: none;
+  cursor: pointer;
+  background-color: #163b4b;
+  color: #fff;
+}
+
+/*parent container for all memories*/
+.memories-wrapper {
+  max-width: 600px;
+  /*match login-card feel */
+  margin: 0 auto;
+  width: 100%;
+}
+
+/*search bar container*/
+.search-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+}
+
+/* label styling consistent with forms */
+.search-wrap label {
+  font-size: 1rem;
+  color: #163b4b;
+  margin: 0;
+  padding: 0;
+}
+
+/*remove wrapper constraints */
+.search-container {
+  width: 100%;
+}
+
+/*search input box styling */
+#searchbox {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  background-color: #fff;
+  transition: 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* hover + focus inputs */
+#searchbox:hover {
+  border-color: #444;
+}
+
+#searchbox:focus {
+  outline: none;
+  border-color: #004d42;
+  box-shadow: 0 0 5px rgba(0, 77, 66, 0.2);
+}
+
+.searchbox::placeholder {
+  color: #444;
+  font-style: italic;
+  font-size: 20px;
+  text-align: center;
+}
+
+/*"Search" styling*/
+label[for="searchbox"] {
+  font-size: 24px;
+  color: #004d42;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.search-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 10px;
+  background-color: #163b4b;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+/*styling for login text*/
+.forgot-pw p {
+  padding-left: 0;
+  font-size: 0.9em;
+  color: #444;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.artist-caption {
+  text-align: center;
+}
+
+#event-detail {
+  scroll-margin-top: 100px;
+}
+
+/*chnage cursor to click events*/
+.event-item,
+.event-item * {
+  cursor: pointer;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.event-item:hover {
+  background: #f5f5f5;
+}
+
+.login-card {
+  width: 70%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/*grid for admin dahsboard*/
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  padding: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*each card/function is contained like rthis*/
+.admin-card {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/*add event form*/
+.admin-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.admin-card label {
+  font-size: 0.95rem;
+  color: #163b4b;
+  margin-top: 10px;
+}
+
+.admin-card input,
+.admin-card textarea,
+.admin-card select {
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  transition: 0.3s ease;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.admin-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+/*submit buttons for form*/
+.admin-form button {
+  width: 100%;
+  background: #163b4b;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.admin-form button:hover {
+  background: #004d42;
+}
+
+/*headers for each admin card/function*/
+.admin-card h3 {
+  margin-bottom: 20px;
+  color: #ff0582;
+}
+
+.login-card h3 {
+  margin-bottom: 20px;
+  color: #ff0582;
+}
+
+/*style the calendar*/
+.event-calendar {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/*for when the details for the event load*/
+.event-card-detail {
+  display: flex;
+  flex-direction: column;
+  max-width: 900px;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/*img from db*/
+.event-card-image img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+.event-card-content {
+  padding: 20px;
+}
+
+/*type tag for event/exhibition*/
+.event-category {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  color: #fff;
+}
+
+/*event tag styling */
+.cat-event {
+  background-color: #ff0582;
+}
+
+/* Exhibition tag stlying */
+.cat-exhibition {
+  background-color: #004d42;
+}
+
+/* fallback if no category in db */
+.cat-uncategorised {
+  background-color: grey;
+}
+
+.event-card-content h1 {
+  margin: 10px 0;
+  font-size: 28px;
+}
+
+.event-meta {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+.event-description {
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/*book*/
+.event-button {
+  display: block;
+  margin-top: 12px;
+  padding: 12px 18px;
+  background: #163b4b;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(22, 59, 75, 0.2);
+  border: 1px solid transparent;
+  width: fit-content;
+  margin: 12px auto 0 auto;
+}
+
+.event-button:hover {
+  background: #004d42;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 77, 66, 0.25);
+}
+
+.event-button:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(22, 59, 75, 0.2);
+}
+
+.event-layout {
+  display: flex;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 20px auto;
+  align-items: flex-start;
+}
+
+.event-card-detail {
+  margin: 0;
+  flex: 1.7;
+}
+
+/*map parent div*/
+.map-card {
+  flex: 1.3;
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  align-self: auto;
+}
+
+/*map for events */
+#event-map iframe {
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+}
+
+/*mobile responsivity*/
+@media (max-width: 768px) {
+  .home-feedback {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .home-box {
+    width: 90%;
+    margin-bottom: 20px;
+  }
+
+  .event-calendar {
+    padding: 0 8px;
+  }
+
+  .calendar-wrapper {
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #calendar {
+    min-height: 300px;
+  }
+
+  .fc {
+    font-size: 11px;
+  }
+
+  .fc .fc-toolbar-title {
+    font-size: 1rem !important;
+  }
+
+  .fc .fc-button {
+    font-size: 0.75rem !important;
+    padding: 4px 8px !important;
+  }
+
+  .fc .fc-event,
+  .fc .fc-event * {
+    font-size: 0.65rem !important;
+  }
+
+  .event-layout {
+    flex-direction: column;
+    align-items: center;
+    /* centre */
+  }
+
+
+  /*make list events full width */
+  .fc-list-event {
+    display: flex !important;
+    width: 100% !important;
+  }
+
+  .fc-list-table {
+    width: 100% !important;
+  }
+
+  /* Fix event cards */
+  .fc-list-event-title {
+    white-space: normal !important;
+    word-break: break-word !important;
+    padding: 8px !important;
+    font-size: 0.9rem !important;
+  }
+
+  .fc-list-day-cushion,
+  .fc-list-event td {
+    padding: 8px 10px !important;
+  }
+
+  /* Remove the dot column */
+  .fc-list-event-graphic {
+    display: none !important;
+  }
+
+  .fc-list-day th {
+    font-size: 0.85rem !important;
+  }
+
+  .map-card {
+    width: 90%;
+    /* not full width */
+    max-width: 400px;
+  }
+
+  .artist-button-group {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .artist-button {
+    width: 80%;
+  }
+
+  .contact-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact1,
+  .contact2 {
+    width: 100%;
+    margin-bottom: 2rem;
+    flex: 1 1 100%;
+  }
+
+  .contact1 h2,
+  .contact2 h2 {
+    font-size: 1.5em;
+  }
+
+  .login-card {
+    width: 90%;
+  }
+}
+
+p {
+  line-height: 1.5;
+  font-size: 1.2em;
+}
+
+/*style logout for admin*/
+.logout-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 10px 15px;
+  background: #ff0000;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  opacity: 0.8;
+}
+
+@media (min-width: 1024px) {
+  /*make wider for large screens*/
+  .search-wrap,
+  .memories-wrapper {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.free-visit {
+  background: #004d42;
+  color: #fff;
+  padding: 30px;
+  margin: 20px auto;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  width:70%;
+}
+
+.free-visit b {
+  color: #ff0582;
+}
+
+.free-label {
+  background: #ff0582;
+  color: #fff;
+}
+
+.feedback-title {
+  text-align: center;
+  margin: 60px auto 20px auto;
+}
+
+.feedback-title h2 {
+  display: inline-block;
+  padding: 12px 28px;
+  color: #ff0582;
+  font-size: 32px;
+  letter-spacing: 0.5px;
+}
+
+.is-hidden {
+    display: none;
+}

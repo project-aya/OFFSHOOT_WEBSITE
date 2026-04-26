@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Admin Login</title>
+</head>
+
+<body>
+  <!--side navigation-->
+  <div id="mySidenav" class="sidenav">
+    <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+    <a href="index.html">HOME</a>
+    <a href="events.html">EVENTS AND EXHIBITIONS</a>
+    <a href="artists.html">ARTISTS</a>
+    <a href="memories.html">MEMORY KEEPERS</a>
+    <a href="feedback.html">FEEDBACK AND REVIEWS</a>
+    <a href="contact.html">CONTACT US</a>
+  </div>
+  <!-- Use any element to open the sidenav -->
+  <span onclick="openNav()">
+    <div class="hamburger">
+      <div class="men"></div>
+      <div class="men"></div>
+      <div class="men"></div>
+    </div>
+  </span>
+
+  <img src="Images/OFFSHOOT Horizontal.svg" class="logo">
+<!--follows same style as the feedback card -->
+  <div class="feedback-form">
+    <!--login card for users -->
+    <div class="form-card login-card">
+
+      <h3>Admin Login</h3>
+      <!--check against the exisitng credentials through a post method -->
+      <form action="/submit-login-endpoint" method="POST" class="admin-form">
+        <input type="text" placeholder="Username" name="username" required>
+        <input type="password" placeholder="Password" name="password" required>
+
+        <button type="submit">Login</button>
+      </form>
+
+      <div class="forgot-pw">
+        <p>Forgot password?</p>
+        <p>Contact your administrator for access</p>
+      </div>
+
+    </div>
+  </div>
+
+  <br><br><br><br><br><br>
+
+  <!--footer-->
+  <footer>
+    <div class="content">
+      <p>© 2026 University of Salford</p>
+    </div>
+  </footer>
+
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+  <script>
+
+    function openNav() {
+      document.getElementById("mySidenav").style.width = "100%";
+    }
+
+    function closeNav() {
+      document.getElementById("mySidenav").style.width = "0";
+    }
+  </script>
+</body>
+
+</html>

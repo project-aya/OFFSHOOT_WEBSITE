@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Yan Wang Preston - OFFSHOOT</title>
+</head>
+
+<body>
+  <!--side navigation-->
+  <div id="mySidenav" class="sidenav">
+    <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+    <a href="index.html">HOME</a>
+    <a href="events.html">EVENTS AND EXHIBITIONS</a>
+    <a href="artists.html">ARTISTS</a>
+    <a href="memories.html">MEMORY KEEPERS</a>
+    <a href="feedback.html">FEEDBACK AND REVIEWS</a>
+    <a href="contact.html">CONTACT US</a>
+  </div>
+  <!-- Use any element to open the sidenav -->
+  <span onclick="openNav()">
+    <div class="hamburger">
+      <div class="men"></div>
+      <div class="men"></div>
+      <div class="men"></div>
+    </div>
+  </span>
+
+  <img src="Images/OFFSHOOT Horizontal.svg" class="logo">
+  <!-- allow users to go back to the main artist page-->
+  <button onclick="history.back()">Go Back</button>
+
+  <h2>YAN WANG PRESTON</h2>
+  <p>Yan Wang Preston, as part of her residency at RHS Bridgewater, has developed three distinct
+    bodies of work each interpreting her surroundings in the gardens through an original perspective.
+    Throughout 2026, these projects will be shown: across <b>RHS Bridgewater</b> (with two separate projects
+    being displayed in different areas of the garden), at <b>Open Eye Gallery</b> (where the research and experiments
+    from her residency have been displayed) and at <b>Salford Museum and Art Gallery</b>, where her collective histories
+    and memory gathering project – <a href="memories.html">Memory Keepers</a>, will culminate in an exhibition.</p>
+  <!--image on left, text on right-->
+
+  <!-- Slideshow container -->
+  <div class="slideshow-container">
+
+    <!-- Full-width images with number and caption text -->
+    <div class="slide">
+      <div class="numbertext">1 / 3</div>
+      <img src="Yang-Images/All-in-One.-The-Perfect-Flower-series.-864px1080px.jpg" style="width:100%">
+    </div>
+
+    <div class="slide">
+      <div class="numbertext">2 / 3</div>
+      <img src="Yang-Images/Goose-Poo-and-Rainbow_1-864px1080px-819x1024.jpg" style="width:100%">
+    </div>
+
+    <div class="slide">
+      <div class="numbertext">3 / 3</div>
+      <img src="Yang-Images/Lily’s Gift. A leaf wrap with sweet chestnuts. ©Yan Wang Preston.jpg" style="width:100%">
+    </div>
+
+    <!-- Next and previous buttons -->
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+    <!-- The dots/circles -->
+    <div class="dots-container">
+      <span class="dot" onclick="currentSlide(1)"></span>
+      <span class="dot" onclick="currentSlide(2)"></span>
+      <span class="dot" onclick="currentSlide(3)"></span>
+    </div>
+  </div>
+  <br>
+
+  <!--text for each image renders -->
+  <div class="text-container" id="text-container"></div>
+  <!--go back to artist page jsut at the bottom -->
+  <button onclick="history.back()">Go Back</button>
+
+  <br><br><br><br><br><br>
+
+  <!--footer-->
+  <footer>
+    <div class="content">
+      <p>© 2026 University of Salford</p>
+    </div>
+  </footer>
+
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+  <script>
+    //open nav
+    function openNav() {
+      document.getElementById("mySidenav").style.width = "100%";
+    }
+
+    function closeNav() {
+      document.getElementById("mySidenav").style.width = "0";
+    }
+    //text and caption for the sldies
+    const slideTexts = [
+      `<caption class="artist-caption"><i>All in One. From The Perfect Flower series, 2025 ©Yan Wang Preston</i></caption>
+      <h3>The Perfect Flower</h3>
+        <p>The Perfect Flower asks: What is a perfect flower? How do we go about getting them? Why such an impulse? 
+            Throughout 2025, Yan followed RHS Bridgewater’s spectacular <a href="https://www.rhs.org.uk/plants/trials-awards/ongoing-plant-trials/hydrangea-paniculata">
+                Hydrangea paniculata </a> trial in order to answer these questions. 
+            She observed the tender care of the RHS trials team, shadowed the judging panel, overheard visitors’ marvels
+             and chased the origins of these flowers. The outcome is a multimedia exhibition tailored for the Potting Sheds at RHS Bridgewater.
+              From tracing the very first hydrangea specimen to reach this country, to a dazzling film projection of their perpetual flowers and a 
+              series of playful portraits with dried flower heads, the exhibition shares Yan’s fascination towards the hydrangeas, while inviting 
+              viewers to reflect on their own search for the perfect flower.</p>`,
+
+      `<caption><i>Brick and ball. From Goose Poo and Rainbow series, 2025. ©Yan Wang Preston</i></caption>
+      <h3>Goose Poo and Rainbow</h3>
+        <p>Goose Poo and Rainbow is inspired by Yan’s time in <a href="https://www.rhs.org.uk/gardens/bridgewater/garden-highlights/middle-wood">Middle Wood</a>. 
+            The project name references a meeting with one of RHS Bridgewater’s volunteers. 
+            One day Margaret arrived to lead a Tai Chi class at the garden, only to find the lawn carpeted with Canada goose poo. 
+            After a frantic clean-up, she invited the group to inhale and imagine a fine drizzle, just as rain began to fall.
+             She then joked about picturing a rainbow, and one appeared. Rooted in the historical Middle Wood, the garden holds memory, magic and mischief. 
+             These photographs capture objects found in Middle Wood, staged to echo a history as rich as a rainbow and as unruly as the geese.</p>`,
+
+      `<caption><i>Lily’s Gift – A leaf wrap with sweet chestnuts, 2025 ©Yan Wang Preston</i></caption>
+      <h3>Memory Keepers</h3>
+        <p><i>Memory Keepers</i> comprises a combination of photographic practice and memory gathering in response to the oldest tree at RHS Bridgewater. 
+            This magnificent sweet chestnut tree, estimated to be 300 years old, stands near the historic site of Worsley New Hall. 
+            If trees are memory keepers, what might this tree recollect from the past three centuries? Artwork, garden artefacts and notes 
+            showing Yan’s research and experimenting during the <i>Memory Keepers</i> project were displayed at Open Eye Gallery during 
+            <a href="https://openeye.org.uk/whatson/look-climate-lab-2026/">LOOK Climate Lab</a> until 29 March 2026. 
+            <b>The project will culminate in an exhibition at <a href="https://salfordmuseum.com/">Salford Museum and Art Gallery </a> from 22 October 2026 to 28 February 2027.</b></p>`
+    ];
+    //wait for click for next slide or auto slide in 7 seconds
+    document.addEventListener("DOMContentLoaded", () => {
+      let slideIndex = 0;
+      let slideTimer;
+
+      const slides = document.getElementsByClassName("slide");
+      const dots = document.getElementsByClassName("dot");
+      const textContainer = document.getElementById("text-container");
+
+      function showSlide(index) {
+        slideIndex = (index + slides.length) % slides.length;
+
+        for (let i = 0; i < slides.length; i++) {
+          slides[i].style.display = "none";
+        }
+
+        for (let i = 0; i < dots.length; i++) {
+          dots[i].classList.remove("active");
+        }
+
+        slides[slideIndex].style.display = "block";
+
+        if (dots[slideIndex]) {
+          dots[slideIndex].classList.add("active");
+        }
+
+        if (textContainer) {
+          textContainer.innerHTML = slideTexts[slideIndex] || "";
+        }
+      }
+
+      function nextSlide() {
+        showSlide(slideIndex + 1);
+      }
+      //if a user clicks next manually, reset 7 second timer to switch
+      function resetTimer() {
+        clearInterval(slideTimer);
+        slideTimer = setInterval(nextSlide, 7000);
+      }
+
+      //global for buttons
+      window.plusSlides = (n) => {
+        showSlide(slideIndex + n);
+        resetTimer();
+      };
+
+      window.currentSlide = (n) => {
+        showSlide(n - 1);
+        resetTimer();
+      };
+
+      //first slide is now visible
+      showSlide(0);
+
+      slideTimer = setInterval(nextSlide, 7000);
+    });
+  </script>
+</body>
+
+</html>

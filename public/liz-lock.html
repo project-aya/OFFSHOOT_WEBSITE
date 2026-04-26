@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Liz Lock - OFFSHOOT</title>
+</head>
+
+<body>
+    <!--side navigation-->
+    <div id="mySidenav" class="sidenav">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <a href="index.html">HOME</a>
+        <a href="events.html">EVENTS AND EXHIBITIONS</a>
+        <a href="artists.html">ARTISTS</a>
+        <a href="memories.html">MEMORY KEEPERS</a>
+        <a href="feedback.html">FEEDBACK AND REVIEWS</a>
+        <a href="contact.html">CONTACT US</a>
+    </div>
+    <!-- Use any element to open the sidenav -->
+    <span onclick="openNav()">
+        <div class="hamburger">
+            <div class="men"></div>
+            <div class="men"></div>
+            <div class="men"></div>
+        </div>
+    </span>
+
+    <img src="Images/OFFSHOOT Horizontal.svg" class="logo">
+    <!--back button to artist page -->
+    <button onclick="history.back()">Go Back</button>
+
+    <h2>LIZ LOCK</h2>
+    <p>As part of OFFSHOOT Liz Lock has been running photography and storytelling workshops with young people in
+        Salford,
+        providing social and community oriented ways for participants to both interact with nature and produce their own
+        images.</p>
+    <p>Shown below are page spreads from a publication made with young people from Bridgewater Youth Centre.
+        The images are part of a larger series exploring young people’s relationship to nature.
+        These images were made during one of the workshops. The participants took cameras on an evening walk around
+        Little Hulton
+        where a game of Hide & Seek was captured on film.</p>
+
+    <!-- Slideshow container -->
+    <div class="slideshow-container">
+
+        <!-- Full-width images with number and caption text -->
+        <div class="slide">
+            <div class="numbertext">1 / 7</div>
+            <img src="Liz-Images/Liz-Lock-Young-Shoots-1-1024x717.jpg" style="width:100%">
+        </div>
+
+        <div class="slide">
+            <div class="numbertext">2 / 7</div>
+            <img src="Liz-Images/Liz-Lock-Young-Shoots-2-1024x717.jpg" style="width:100%">
+        </div>
+
+        <div class="slide">
+            <div class="numbertext">3 / 7</div>
+            <img src="Liz-Images/Liz-Lock-Young-Shoots-3-1024x717.jpg" style="width:100%">
+        </div>
+
+        <div class="slide">
+            <div class="numbertext">4 / 7</div>
+            <img src="Liz-Images/Liz-Lock-Young-Shoots-4-1024x717.jpg" style="width:100%">
+        </div>
+
+        <div class="slide">
+            <div class="numbertext">5 / 7</div>
+            <img src="Liz-Images/Liz-Lock-Young-Shoots-5-1024x717.jpg" style="width:100%">
+        </div>
+
+        <div class="slide">
+            <div class="numbertext">6 / 7</div>
+            <img src="Liz-Images/Liz-Lock-Young-Shoots-6-1024x717.jpg" style="width:100%">
+        </div>
+
+        <div class="slide">
+            <div class="numbertext">7 / 7</div>
+            <img src="Liz-Images/Liz-Lock-Young-Shoots-7-1024x717.jpg" style="width:100%">
+        </div>
+
+        <!-- Next and previous buttons -->
+        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+        <!-- The dots/circles -->
+        <div class="dots-container">
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+            <span class="dot" onclick="currentSlide(4)"></span>
+            <span class="dot" onclick="currentSlide(5)"></span>
+            <span class="dot" onclick="currentSlide(6)"></span>
+            <span class="dot" onclick="currentSlide(7)"></span>
+        </div>
+    </div>
+    <br>
+
+
+    <div class="text-container" id="text-container"></div>
+    <!--text for images and back button -->
+    <button onclick="history.back()">Go Back</button>
+
+    <h6><i>Publication and all images are courtesy of Liz Lock and members of the Bridgewater Youth Service.</i></h6>
+
+    <br><br><br><br><br><br>
+
+    <!--footer-->
+    <footer>
+        <div class="content">
+            <p>© 2026 University of Salford</p>
+        </div>
+    </footer>
+
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+
+    <script>
+        //open/close nav
+        function openNav() {
+            document.getElementById("mySidenav").style.width = "100%";
+        }
+
+        function closeNav() {
+            document.getElementById("mySidenav").style.width = "0";
+        }
+        //listen for click to move to next slide
+        document.addEventListener("DOMContentLoaded", () => {
+            let slideIndex = 0;
+            let slideTimer;
+
+            const slides = document.getElementsByClassName("slide");
+            const dots = document.getElementsByClassName("dot");
+
+            function showSlide(index) {
+                slideIndex = (index + slides.length) % slides.length;
+
+                for (let i = 0; i < slides.length; i++) {
+                    slides[i].style.display = "none";
+                }
+
+                for (let i = 0; i < dots.length; i++) {
+                    dots[i].classList.remove("active");
+                }
+
+                slides[slideIndex].style.display = "block";
+
+                if (dots[slideIndex]) {
+                    dots[slideIndex].classList.add("active");
+                }
+            }
+
+            function nextSlide() {
+                showSlide(slideIndex + 1);
+            }
+            //reset the auto function after new slide
+            function resetTimer() {
+                clearInterval(slideTimer);
+                slideTimer = setInterval(nextSlide, 7000);
+            }
+            //if user clicks on new slide, reset timer / or reset when new
+            window.plusSlides = (n) => {
+                showSlide(slideIndex + n);
+                resetTimer();
+            };
+
+            window.currentSlide = (n) => {
+                showSlide(n - 1);
+                resetTimer();
+            };
+
+            //first slide is now visible?
+            showSlide(0);
+
+            slideTimer = setInterval(nextSlide, 7000);
+        });
+    </script>
+</body>
+
+</html>

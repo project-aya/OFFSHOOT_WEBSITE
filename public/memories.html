@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Memory Keeper - OFFSHOOT</title>
+</head>
+
+<body>
+    <!--side navigation-->
+    <div id="mySidenav" class="sidenav">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <a href="index.html">HOME</a>
+        <a href="events.html">EVENTS AND EXHIBITIONS</a>
+        <a href="artists.html">ARTISTS</a>
+        <a href="memories.html">MEMORY KEEPERS</a>
+        <a href="feedback.html">FEEDBACK AND REVIEWS</a>
+        <a href="contact.html">CONTACT US</a>
+    </div>
+    <!-- Use any element to open the sidenav -->
+    <span onclick="openNav()">
+        <div class="hamburger">
+            <div class="men"></div>
+            <div class="men"></div>
+            <div class="men"></div>
+        </div>
+    </span>
+
+    <img src="Images/OFFSHOOT Horizontal.svg" class="logo">
+    <h2>MEMORY KEEPERS</h2>
+
+    <div class="mem-intro">
+        <p>In the historical grounds of RHS Bridgewater stands a magnificent sweet chestnut tree,
+            estimated to be 300 years old. If trees are memory keepers, what recollections from the past three centuries
+            might
+            this tree hold? </p>
+        <p>Yan Wang Preston is embarking on a memory gathering process in response to the tree at RHS Bridgewater.
+            Examples of the memories collected so far can be found here.</p>
+        <p>If you are interested in taking part in the Memory Keeper Project, please contact Project Coordinator <a
+                href="mailto:K.Marchant@salford.ac.uk">Keira
+                Marchant</a> by email.</p>
+    </div>
+    <!-- search box-->
+    <div class="memories-wrapper">
+        <div class="search-wrap">
+            <label for="searchbox">Search</label>
+            <div class="search-container">
+                <input type="search" id="searchbox" placeholder="Type to search memories...">
+            </div>
+        </div>
+        <!--where the memories are loaded-->
+        <div class="cards-container" id="cardsContainer"></div>
+    </div>
+
+    <h6>By agreeing to participate, you agree to have your story shared online, in print, and in any and all future
+        publications in perpetuity.
+        The content may be used and shared by the artist, commissioner and partner organisations.
+        Authors will remain anonymous in the final artwork, but will be listed as contributors.
+        Please let us know if you wish for your name to NOT be included in the contributors list.
+        For any queries about the project, reach us at <a
+            href="mailto:artcollection@salford.ac.uk">artcollection@salford.ac.uk</a>
+    </h6>
+
+    <br><br><br><br><br><br>
+
+    <!--footer-->
+    <footer>
+        <div class="content">
+            <p>© 2026 University of Salford</p>
+        </div>
+    </footer>
+
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+
+    <script>
+        //open nav
+        function openNav() {
+            document.getElementById("mySidenav").style.width = "100%";
+        }
+
+        function closeNav() {
+            document.getElementById("mySidenav").style.width = "0";
+        }
+
+        function liveSearch() {
+            //locate the card elements
+            let cards = document.querySelectorAll('.cards')
+            //locate the search input
+            let search_query = document.getElementById("searchbox").value;
+            //Loop through the cards
+            for (var i = 0; i < cards.length; i++) {
+                //if text is within card
+                if (cards[i].innerText.toLowerCase()
+                    //and match search
+                    .includes(search_query.toLowerCase())) {
+                    cards[i].classList.remove("is-hidden");
+                } else {
+                    //add class to hide
+                    cards[i].classList.add("is-hidden");
+                }
+            }
+        }
+
+        
+
+        let typingTimer;
+        let typeInterval = 500; //Half a second
+        let searchInput = document.getElementById('searchbox');
+
+        searchInput.addEventListener('keyup', () => {
+            clearTimeout(typingTimer);
+            typingTimer = setTimeout(liveSearch, typeInterval);
+        });
+
+        //the example ones on page are hard-coded
+        const hardcodedMemories = [
+            {
+                id: "0001",
+                year: "1850",
+                text: `
+    When asked to donate a ‘memory’ for this lovely and imaginative project, I chose to highlight 1850 and the formation of Pendleton Mechanics’ Institute.
+
+    Its purpose was to help shape the workforce of the future, as new industrial skills were in demand. Traditional jobs were changing and the population needed to respond quickly.
+    
+    Times were exciting from an industrial perspective, but often challenging from a social and personal perspective with wellbeing, equalities and inclusive growth much lower on the agenda than they are today. However, the Pendleton Mechanics’ Institute was the start of value being placed on learning and skills. Classes were held in reading, writing, maths, mechanical drawing and (interestingly) gymnastics. The Institute opened to women, which was exceptional at the time. It quickly outgrew its premises and raised money to expand into new buildings.
+
+    Later, Pendleton Mechanic’s Institute became known as the Royal Technical Institute after a merger. It survived two world wars and subsequently became the University of Salford in 1967 when it was granted its Royal Charter.
+    
+    While we have moved on from industrial to digital revolutions and a pace of change that would have been hard to imagine in 1850, we carry on with the core belief in enabling people to thrive with the latest skills and to contribute to an ever more inclusive and prosperous society.
+    
+    Just as our forebears wanted to equip a new generation with skills to thrive in a rapidly changing world – so we wish to enrich lives today through education and training.
+    
+    I am so happy to reflect that our roots run deep, they run strong, and now with 27,000 students, we continue to grow.
+  `
+            },
+
+            {
+                id: "0002",
+                year: "1851",
+                text: `
+      Sweet Chestnut, Castanea sativa if you don’t mind.
+
+        It’s October 1851 and welcome to my wood, since 1725 this is where I’ve stood. It’s only now I sense changes
+        like I never thought I would.
+        
+        The Ellesmere’s, have carved a garden inside my very wood, fortunately, I wasn’t in the way because of where I
+        stood.
+        
+        To the East chimneys are smoking, industry abound, with Naysmith’s steam hammer shaking the very ground.
+        
+        To the South beyond the narrow sea is Chat Moss, with hardly a tree.
+        
+        To the North and West are coal mines, really dangerous places to be.
+        
+        I suppose being in a garden is safest for a tree.
+        
+        Queen Victoria and the Duke of Wellington are here in Worsley. They travelled along the Iron road and then by
+        the narrow sea.
+        
+        On board the Ellesmere’s barge there was so much to see, there were thousands of scrubbed up faces just full of
+        glee, but, I’m sure they are all hungry and there’s not much in for tea.
+        
+        Suddenly as darkness fell and I began to rest, the whole wood lit up brightly, what could this manifest be?
+
+        Fortunately, I’m wearing my Autumn crown which lit up regally, as everyone can see!
+        
+        The the royal party came out onto the terrace and all stood in awe. “Electric light” said Naysmith with a
+        certain
+        amount of glee, followed by my chestnuts, no doubt, with game for their tea.
+        
+        I’ve never cast a daylight shadow to the South of where Im stood, I really hope this doesn’t last for good.
+        
+        The days are often thick with smoke and now its light at night. I much prefer brightness in the daytime and
+        darkness in the night!
+      
+    `
+            },
+
+            {
+                id: "0003",
+                year: "1995",
+                text: `
+    What still remains
+
+    We marched beneath your shining leaves once
+
+    With others now we barely know
+
+    And stories, kicked in dirt, they made us.
+    Cratered drops on earth below
+
+    Busy, making fire from benches
+
+    Throwing knives between our legs
+
+    We didn’t care to see your branches
+
+    Or stop to know your furrowed twigs
+
+     But still we came, and drank from tin cups
+
+     Scheming now within your shade
+
+     Of yet more plans to throw a camp up
+
+     But these things happen, these things fade
+
+     Yes, boys at first, stretched out in tents
+
+     Then, as men, we moved away.
+
+     To find ourselves a new excitement.
+
+     Important now. Too wise to play 
+
+     Years passed and somehow families started 
+
+     Remained your roots, ‘round memories wound 
+
+     The boy who stood, then stayed, departed 
+
+     Left something there in your spiked ground 
+
+     So, beneath a thousand spreading arches 
+
+     I tried that marching stride again 
+
+     Hoped for modern, quick catharsis 
+
+     To quell the pace. Restart the game 
+
+     I forgot the way I trod it last 
+
+     Up through the wood? Left at the lane? 
+
+     Paths in my mind seemed long-since grassed 
+
+     But old Sweet Chestnut, you remain 
+
+     Old Sweet Chestnut, you remain 
+  `
+            },
+
+            {
+                id: "0004",
+                year: "1838",
+                text: `
+     I’ve chosen the year 1838 inspired by my favourite tree on the University of Salford’s Peel Park Campus, the willow (Salix sp). 
+     
+     The willow tree has long been used as a natural remedy – Hippocrates himself advocated for the use of willow tree bark to reduce fever and relieve pain. It wasn’t until 1838 when Raffaele Piria managed to isolate a potent compound from the willow which he called salicylic acid, that was widely used as a pain reliever and fever reducer. 
+     
+     Further research and discoveries led to what we now know as Aspirin, which continues to be used as a pain reliever as well as to prevent cardiovascular disease and stroke. Although we no longer depend on the willow to make Aspirin, willow bark remains a valued remedy in natural medicine. 
+     
+     The tree itself also offers a quiet kind of comfort—its long, slender branches drape like green curtains, swaying gently with the breeze, while its leaves catch the light and shimmer softly, as if reflecting the calm it brings. 
+  `
+            },
+
+            {
+                id: "0005",
+                year: "1928",
+                text: `
+     In January, heavy snow in the Cotswolds melted into seasonal springs in Coates and Kemble. 
+
+     On 7 January the thaw culminated in the disastrous Thames flood that made 4000 Londoners homeless, and killed 14 people, some drowning in their basement homes in Hammersmith and Fulham. 
+     
+     February was full of rain and bluster and occasional midnight frost. 
+     
+     By mid-March the land forgot its season and winter returned to England. 
+
+     July brought sunshine with a long period of heat and drought. 
+     
+     On 2 July 1928 the Representation of the People (Equal Franchise) Act was passed which granted suffrage to women over 21 on equal terms with men, enabling millions of women to vote for the first time. 
+
+     Did women run into the warm streets cheering and dancing, relieved after 60 years of campaigning? Was it a victory? Or was the campaign for suffrage – and most importantly – the solidarity it fostered between women something that was lost when the vote was finally won on equal terms? 
+  `
+            },
+
+            {
+                id: "0006",
+                year: "1952",
+                text: `
+     1952, I was 10. I lived in the Bothy with my mother, father and elder brother John. My father was the manager of Worsley Hall Nursery, now the walled garden area of RHS Garden Bridgewater. 
+     
+     It was a beautiful summer, but then it always was when I was a child, or is that just the rose-coloured spectacles. I spent my summer holidays in the woods, but what 10-year-old wouldn’t. I remember that we built a tree house in a tree quite close to what is now Occupation Road, in those days it was only a very rough cart track. 
+     
+     The tree house was nothing special just branches and bracken. We rigged a rope up to the next tree and crossed hand over hand from one tree to the next. While playing I missed my handhold and fell flat on my back. It knocked the wind out of me and for what seemed like an age I couldn’t get my breath and thought I was going to die. I’m still here 73 years later so I couldn’t have been all that bad. I didn’t tell my parents, in fact I haven’t told anyone until now. 
+  `
+            }
+        ];
+
+
+        //texts into paragraphs for cleaner look
+        function formatText(text) {
+            return text
+                .trim()
+                .split(/\n\s*\n/)
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+        }
+        //fetch memories in database
+        async function fetchDbMemories() {
+            const res = await fetch("/api/memories")
+            return await res.json();
+        }
+
+        //merge hard coded and the admin added memories
+        async function getAllMemories() {
+            const dbMemories = await fetchDbMemories();
+            const combined = [...hardcodedMemories, ...dbMemories];
+            const unique = new Map();
+
+            combined.forEach(mem => {
+                const key = `${mem.year}-${mem.text?.slice(0, 20)}`;
+                unique.set(key, mem);
+            });
+
+            return Array.from(unique.values())
+                .sort((a, b) => Number(a.year) - Number(b.year));
+        }
+        //load them onto the page
+        async function renderMemories() {
+            const container = document.getElementById("cardsContainer");
+            container.innerHTML = "";
+            const memories = await getAllMemories();
+            //for each one, create a new card
+            memories.forEach(mem => {
+                const card = document.createElement("div");
+                card.className = "cards";
+
+                card.innerHTML = `
+            <h3>${mem.year}</h3>
+            <div class="card-content">
+                ${formatText(mem.text)}
+            </div>
+            <button class="read-more">Read more</button>
+        `;
+                container.appendChild(card);
+            });
+        }
+
+        //read more button for longer memories - expand and reduce
+        document.getElementById("cardsContainer").addEventListener("click", (e) => {
+            if (e.target.classList.contains("read-more")) {
+
+                const button = e.target;
+                const content = button.previousElementSibling;
+
+                if (!content.classList.contains("expanded")) {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    content.classList.add("expanded");
+                    button.textContent = "Read less";
+                } else {
+                    content.style.maxHeight = "120px";
+                    content.classList.remove("expanded");
+                    button.textContent = "Read more";
+                }
+
+            }
+        });
+        //load all 
+        renderMemories();
+    </script>
+</body>
+
+</html>

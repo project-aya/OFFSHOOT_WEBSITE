@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/fullcalendar@6.1.8/main.min.css">
+  <script src="https://unpkg.com/fullcalendar@6.1.8/index.global.min.js"></script>
+  <title>Events - OFFSHOOT</title>
+</head>
+
+<body>
+
+  <!--side navigation-->
+  <div id="mySidenav" class="sidenav">
+    <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+    <a href="index.html">HOME</a>
+    <a href="events.html">EVENTS AND EXHIBITIONS</a>
+    <a href="artists.html">ARTISTS</a>
+    <a href="memories.html">MEMORY KEEPERS</a>
+    <a href="feedback.html">FEEDBACK AND REVIEWS</a>
+    <a href="contact.html">CONTACT US</a>
+  </div>
+  <!-- Use any element to open the sidenav -->
+  <span onclick="openNav()">
+    <div class="hamburger">
+      <div class="men"></div>
+      <div class="men"></div>
+      <div class="men"></div>
+    </div>
+  </span>
+
+  <img src="Images/OFFSHOOT Horizontal.svg" class="logo">
+  <!-- Event Calendar -->
+  <section class="event-calendar">
+    <h2>Upcoming Events</h2>
+    <p>Click on an event or a date to find out more about an event.</p>
+    <!--a key/legend to distinguish between event/exhibition-->
+    <div class="calendar-legend">
+      <div class="legend-item">
+        <span class="legend-color event-color"></span>
+        <span>Events</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color exhibition-color"></span>
+        <span>Exhibitions</span>
+      </div>
+    </div>
+
+    <div class="calendar-wrapper">
+      <div id="calendar"></div> <!--generate calendar-->
+    </div>
+    <div id="event-preview"></div>
+    <div id="event-detail"></div>
+    <!--preview the event details -->
+  </section>
+
+  <br><br><br><br><br><br>
+
+  <!--footer-->
+  <footer>
+    <div class="content">
+      <p>© 2026 University of Salford</p>
+    </div>
+  </footer>
+</body>
+
+<script>
+  //nav settings
+  function openNav() {
+    document.getElementById("mySidenav").style.width = "100%";
+  }
+
+  function closeNav() {
+    document.getElementById("mySidenav").style.width = "0";
+  }
+  //allow dates to be seen in dd-mm-yyy format
+  document.addEventListener("DOMContentLoaded", function () {
+    function formatDateDDMMYYYY(dateStr) {
+      const date = new Date(dateStr);
+
+      const day = String(date.getDate()).padStart(2, "0");
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const year = date.getFullYear();
+
+      return `${day}-${month}-${year}`;
+    }
+    //co-ordinates for the 3 main events - any other will not load a map
+    const venueCoordinates = {
+      "Open Eye Gallery, Liverpool": { lat: 53.40360641479492, lng: -2.9935851097106934 },
+      "Salford Museum and Art Gallery, Salford": { lat: 53.4848918, lng: -2.2720327 },
+      "RHS Garden Bridgewater, Salford": { lat: 53.497894287109375, lng: -2.397862672805786 }
+    };
+    //allow for paragraphs by creaing new lines
+    function formatText(text) {
+      return (text || "")
+        .split("\n\n")
+        .map(p => `<p>${p.replace(/\n/g, "<br>")}</p>`)
+        .join("");
+    }
+    //find the venue name and compare the pulled data from db to hard-coded. match = map and pin
+    function findVenueCoords(venueName) {
+      const input = (venueName || "").toLowerCase();
+
+      return Object.entries(venueCoordinates).find(([key]) =>
+        input.includes(key.toLowerCase())
+      )?.[1];
+    }
+    //renders the map and pin
+    function renderMap(venueName) {
+      const coords = findVenueCoords(venueName);
+      const mapDiv = document.getElementById("event-map");
+      if (!mapDiv) return;
+
+      if (!coords) {
+        mapDiv.innerHTML = "<p>No map available for this venue.</p>"; //fallback
+        return;
+      }
+      //map settings
+      mapDiv.innerHTML = `
+  <iframe
+    width="100%"
+    height="300"
+    style="border:0; border-radius:12px;"
+    loading="lazy"
+    allowfullscreen
+    src="https://www.google.com/maps?q=${encodeURIComponent(venueName)}&z=16&output=embed">
+  </iframe>
+`;
+    }
+    //auto scroll to event when clicked
+    let allEvents = [];
+    function scrollToDetails() {
+      document.getElementById("event-detail")
+        .scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    //load details
+    function loadEvent(id) {
+      const event = allEvents.find(e => String(e.id) === String(id));
+      if (!event) return;
+      //populate the fields with the pulled data from db
+      document.getElementById("event-detail").innerHTML = `
+    <div class="event-layout">
+  <div class="event-card-detail">
+    <div class="event-card-image">
+      <img src="${event.extendedProps?.imageURL || 'https://via.placeholder.com/800x400'}" alt="${event.title}">
+    </div>
+    <div class="event-card-content">
+<span class="event-category cat-${(event.extendedProps?.category || "uncategorised").toLowerCase()}">
+  ${event.extendedProps?.category || "Uncategorised"}
+</span>
+
+      <h1>${event.title || "Untitled"}</h1>
+      <p class="event-meta">
+        <strong>Venue:</strong> ${event.extendedProps?.venue || ""} <br>
+        <strong>Start:</strong> ${formatDate(event.start || event.startStr)} <br>
+        <strong>End:</strong> ${formatDate(event.end || event.endStr)}
+      </p>
+
+      ${event.extendedProps?.bookingLink
+          ? `<a class="event-button" href="${event.extendedProps.bookingLink}" target="_blank">
+         Book tickets
+       </a>`
+          : `<p class="event-free">This event is free, no need to book</p>`
+        }
+
+      <div class="event-description">
+        ${formatText(event.extendedProps?.fullDesc)}
+      </div>
+            ${event.extendedProps?.bookingLink
+          ? `<a class="event-button" href="${event.extendedProps.bookingLink}" target="_blank">
+         Book tickets
+       </a>`
+          : `<p class="event-free">This event is free, no need to book</p>`
+        }
+    </div>
+  </div>
+
+  <!--map card -->
+  <div class="map-card">
+    <div id="event-map"></div>
+  </div>
+
+</div>
+  `;
+      renderMap(event.extendedProps?.venue);
+    }
+
+    // Load events once
+    fetch("/api/events")
+      .then(res => res.json())
+      .then(events => {
+        allEvents = events;
+        //calendar settings render - different if mobile as didnt load normally
+        const isMobile = window.innerWidth < 768;
+        const calendar = new FullCalendar.Calendar(
+          document.getElementById("calendar"),
+          {
+            initialView: isMobile ? "listWeek" : "dayGridMonth",
+            headerToolbar: {
+              left: "prev,next",
+              center: "title",
+              right: ""   //empty string, no buttons on mobile
+            },
+            height: "auto",
+            expandRows: true,
+            aspectRatio: 1.2,
+            events: events,
+
+            eventDidMount: function (info) {
+              const category = info.event.extendedProps.category?.toLowerCase();
+              //change the event tag depending on type
+              if (category === "event") {
+                info.el.style.backgroundColor = "#ff0582"; // pink  
+                info.el.style.borderColor = "#ff0582";
+              }
+              else if (category === "exhibition") {
+                info.el.style.backgroundColor = "#004d42"; // green
+                info.el.style.borderColor = "#004d42";
+              }
+            },
+            //if click on date, pulls all events for that date
+            dateClick: function (info) {
+              const clicked = new Date(info.dateStr);
+              const eventsOnDay = events.filter(e => {
+                const start = new Date(e.start);
+                const end = new Date(e.end);
+                return clicked >= start && clicked < end;
+              });
+
+              if (eventsOnDay.length === 0) {
+                document.getElementById("event-preview").innerHTML =
+                  `<p>No events on this day.</p>`;
+                return;
+              }
+              document.getElementById("event-preview").innerHTML = `
+  <h3>Events on ${formatDateDDMMYYYY(info.dateStr)}</h3>
+
+  ${eventsOnDay.map(e => `
+    <div class="event-item" data-id="${e.id}">
+      <h4>${e.title}</h4>
+      <p>${e.extendedProps?.venue ?? ""}</p>
+    </div>
+  `).join("")}
+`;
+              scrollToDetails();
+            },
+            eventClick: function (info) {
+              const id = info.event.id;
+              loadEvent(id);
+            }
+          }
+        );
+
+        calendar.render();
+        //Switch view if chnage orientation of device - a weekly view
+        window.addEventListener("resize", () => {
+          const mobile = window.innerWidth < 768;
+          const current = calendar.view.type;
+          if (mobile && current === "dayGridMonth") {
+            calendar.changeView("listWeek");
+          } else if (!mobile && current !== "dayGridMonth") {
+            calendar.changeView("dayGridMonth");
+          }
+          calendar.updateSize();
+        });
+      });
+
+    //event-detail page support
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    if (id) {
+      fetch("/api/events")
+        .then(res => res.json())
+        .then(events => {
+          allEvents = events;
+
+          loadEvent(id);//renders the card
+
+          setTimeout(() => {
+            document.getElementById("event-detail")
+              .scrollIntoView({ behavior: "smooth" });
+          }, 100);
+        });
+    }
+
+    document.addEventListener("click", (e) => {
+      const item = e.target.closest(".event-item");
+      if (!item) return;
+
+      loadEvent(item.dataset.id);
+    });
+    //format the date for uk
+    function formatDate(dateStr) {
+      return new Date(dateStr).toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+    }
+  });
+</script>
+
+</html>

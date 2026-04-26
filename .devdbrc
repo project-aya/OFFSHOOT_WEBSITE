@@ -1,0 +1,14 @@
+[
+  {
+    "type": "sqlite",
+    "path": "d:\\!Uni\\Year 3\\2.1 Creative Industry Challenge\\Assessment\\Website_Files\\OFFSHOOT_WEBSITE\\admin_users.db"
+  },
+  {
+    "type": "sqlite",
+    "path": "d:\\!Uni\\Year 3\\2.1 Creative Industry Challenge\\Assessment\\Website_Files\\OFFSHOOT_WEBSITE\\feedback.db"
+  },
+  {
+    "type": "sqlite",
+    "path": "d:\\!Uni\\Year 3\\2.1 Creative Industry Challenge\\Assessment\\Website_Files\\OFFSHOOT_WEBSITE\\events.db"
+  }
+]

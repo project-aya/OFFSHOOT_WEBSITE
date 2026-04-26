@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Artists - OFFSHOOT</title>
+</head>
+
+<body>
+  <!--side navigation-->
+  <div id="mySidenav" class="sidenav">
+    <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+    <a href="index.html">HOME</a>
+    <a href="events.html">EVENTS AND EXHIBITIONS</a>
+    <a href="artists.html">ARTISTS</a>
+    <a href="memories.html">MEMORY KEEPERS</a>
+    <a href="feedback.html">FEEDBACK AND REVIEWS</a>
+    <a href="contact.html">CONTACT US</a>
+  </div>
+  <!-- Use any element to open the sidenav -->
+  <span onclick="openNav()">
+    <div class="hamburger">
+      <div class="men"></div>
+      <div class="men"></div>
+      <div class="men"></div>
+    </div>
+  </span>
+
+  <img src="Images/OFFSHOOT Horizontal.svg" class="logo">
+  <h2>ARTISTS IN RESIDENCE</h2>
+  <h3>YAN WANG PRESTON</h3>
+  <!--image on left, text on right-->
+  <div class="homepage">
+    <div class="home_img">
+      <img src="Artists/Dr-Yan-Wang-Preston-at-RHS-Bridgewater.jpg" style="width: 70%" alt="tree" class="center" />
+    </div>
+    <div class="home_txt">
+      <p><a href="https://www.yanwangpreston.com/">Dr Yan Wang Preston</a> is a multi-award-winning visual artist and
+        photographer who is passionate
+        about the natural world and our positions within it.</p>
+      <p>She has completed many challenging projects, including photographing the entire 6,211km Yangtze River
+        in China at 100m intervals for Mother River (2010–2014), and walking to and photographing the same heart-shaped
+        rhododendron bush on the South Pennine Moors every other day over an entire year for <i> With Love. From an
+          Invader</i>.
+        (2020–2021).</p>
+      <p><a href="https://www.yanwangpreston.com/">View the artist's website here.</a></p>
+    </div>
+  </div>
+
+  <p>Wang Preston’s projects are internationally and critically acclaimed. She was the recipient of the inaugural RPS
+    Award for
+    Environmental Responsibility in 2023. She won 1st Prize in Professional Landscape, Sony World Photography Awards
+    (2019);
+    1st Prize in Professional Commission, Syngenta Photography Prize (2017); and the Shiseido Photographer Prize at the
+    Three Shadows
+    Photography Annual Award in Beijing, China (2016). She was one of the Hundred Heroines awarded by the Royal
+    Photographic Society in 2018.</p>
+  <div class="artist-button-group">
+    <a href="yan-wang-preston.html" class="artist-button">Click to read more about Yan's OFFSHOOT artworks.</a>
+  </div>
+  <!--slideshow for the 3 artists-->
+  <h2>SOCIALLY ENGAGED ARTIST RESIDENCIES</h2>
+  <p>Three socially-engaged photographers have been appointed as part of OFFSHOOT.
+    The project, which draws together creativity, wellbeing and nature,
+    pairs the artists with local communities to develop new skills and creativity
+    through photography.</p>
+
+  <!-- Slideshow container -->
+  <div class="slideshow-container">
+
+    <!-- Full-width images with number and caption text -->
+    <div class="slide">
+      <div class="numbertext">1 / 3</div>
+      <img src="Artists/1759784221672-1024x683.jpeg">
+    </div>
+
+    <div class="slide">
+      <div class="numbertext">2 / 3</div>
+      <img src="Artists/1759784215454-683x1024.jpeg">
+    </div>
+
+    <div class="slide">
+      <div class="numbertext">3 / 3</div>
+      <img src="Artists/1759784188510.jpeg">
+    </div>
+
+    <!-- Next and previous buttons -->
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+    <!-- The dots/circles -->
+    <div class="dots-container">
+      <span class="dot" onclick="currentSlide(1)"></span>
+      <span class="dot" onclick="currentSlide(2)"></span>
+      <span class="dot" onclick="currentSlide(3)"></span>
+    </div>
+  </div>
+  <br>
+  <!--dynamically load text from JS-->
+  <div class="text-container" id="text-container"></div>
+
+  <h6>Click below to see recent examples of our socially engaged photographers’
+    work as part of the OFFSHOOT programme. </h6>
+  <!--buttons for artists' page-->
+  <div class="artist-button-group">
+    <a href="anoosh-ariamehr.html" class="artist-button">Anoosh Ariamehr</a>
+    <a href="liz-lock.html" class="artist-button">Liz Lock</a>
+    <a href="fiona-robinson.html" class="artist-button">Fiona Robinson</a>
+  </div>
+
+  <br><br><br><br><br><br>
+
+  <!--footer-->
+  <footer>
+    <div class="content">
+      <p>© 2026 University of Salford</p>
+    </div>
+  </footer>
+
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+  <script>
+    //nav settiongs
+    function openNav() {
+      document.getElementById("mySidenav").style.width = "100%";
+    }
+
+    function closeNav() {
+      document.getElementById("mySidenav").style.width = "0";
+    }
+    //array holding text for the slides
+    const slideTexts = [
+      `<h3>ANOOSH ARIAMEHR</h3>
+        <p>Currently studying on the joint Socially Engaged Practice MA at the University of Salford School of Art, 
+          Media and Creative Technology with Open Eye Gallery, Ariamehr has been working on site at the RHS Garden Bridgewater since late Summer 2025.</p>
+         <p>“I’m Anoosh Ariamehr, a socially engaged photographer/ community artist and creative writer. 
+          My work weaves together storytelling and visual practice, especially with refugee and displaced communities, t
+          o explore themes of identity, belonging, home and untold stories that often go unheard. I believe photography isn’t just about images, 
+          but about connection, collaboration and giving space to voices that matter.</p>
+         <p>Through the RHS Community Garden residency, I’m excited to explore how people’s relationships with nature can heal, 
+          connect and empower. Working alongside diverse community groups in the gardens, I believe photography becomes a means of both reflection 
+          and transformation-offering space for individuals to express their connection to the natural world, and helping all of us to see our surroundings, 
+          and each other, with renewed care.”</p>`,
+
+      `<h3>LIZ LOCK</h3>
+        <p>Liz Lock, was appointed in August 2025 following an open call. Liz, a Greater-Manchester based practitioner, specialises in photography, portraiture,
+          book-making, and community and socially engaged practice. Liz will develop an ongoing partnership between the University of Salford and Salford Youth Service.</p>
+         <p>“I’m a photographer who enjoys documenting the lives of people in and around the North West of England and the landscapes they inhabit. 
+          I especially love working with portraiture and see it as a chance to spend a unique moment with someone.”</p>
+         <p>“I’m very excited to be selected for this opportunity to work alongside young people in Salford. Much of my work already focuses on what it’s
+           like to be a young person today and I can’t wait to start running the photography and storytelling workshops with Salford Youth Service”.</p>`,
+
+      `<h3>FIONA ROBINSON</h3>
+        <p>A graduate of the Masters programme in Socially Engaged Practice, jointly run by Open Eye Gallery and the University, Robinson has also been in post at 
+            RHS Garden Bridgewater since late Summer 2025, working with the gardens’ wellbeing and community groups including participants 
+            attending on socially-prescribed programmes.</p>
+         <p>“After studying Ecology and working in environmental conservation, community development and public health for about 30 years, 
+          I’m now concentrating on my socially engaged photography practice. I’ve a particular interest in creating opportunities for people 
+          to explore the natural world, and in environmentally sustainable and historic photographic techniques.</p>
+         <p>I’m really excited to be part of the OFFSHOOT residency programme, as working with the wellbeing garden brings together all of the different 
+          strands of my varied career to date. It’s such a beautiful space, and the staff, volunteers and community members create such a calming atmosphere.”</p>
+          <p><a href="https://photoswithfiona.co.uk/">View the artist's website here.</a></p>`
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      let slideIndex = 0;
+      let slideTimer;
+
+      const slides = document.getElementsByClassName("slide");
+      const dots = document.getElementsByClassName("dot");
+      const textContainer = document.getElementById("text-container");
+
+      //show the sldie and text function
+      function showSlide(index) {
+        slideIndex = (index + slides.length) % slides.length;
+
+        for (let i = 0; i < slides.length; i++) {
+          slides[i].style.display = "none";
+        }
+
+        for (let i = 0; i < dots.length; i++) {
+          dots[i].classList.remove("active");
+        }
+
+        slides[slideIndex].style.display = "block";
+
+        if (dots[slideIndex]) {
+          dots[slideIndex].classList.add("active");
+        }
+        //show the text depending on the slide number
+        if (textContainer) {
+          textContainer.innerHTML = slideTexts[slideIndex] || "";
+        }
+      }
+
+      function nextSlide() {
+        showSlide(slideIndex + 1);
+      }
+
+      function resetTimer() {
+        //when user clicks next slide or new slide appears, reset the interval
+        clearInterval(slideTimer);
+        slideTimer = setInterval(nextSlide, 7000);
+      }
+
+      //global for buttons
+      window.plusSlides = (n) => {
+        showSlide(slideIndex + n);
+        resetTimer();
+      };
+
+      window.currentSlide = (n) => {
+        showSlide(n - 1);
+        resetTimer();
+      };
+
+      //first slide is now visible?
+      showSlide(0);
+      slideTimer = setInterval(nextSlide, 7000); //auto slide in 7 seconds
+    });
+  </script>
+</body>
+
+</html>
